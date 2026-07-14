@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Fee Management - Fees</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <h2>🎓 Smart Fee Management</h2>
+            <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
+        </div>
+
+        <!-- Add Fee Form -->
+        <div class="form-box">
+            <h3>Add New Fee Record</h3>
+            <div class="form-row">
+                <input type="text" id="studentName" placeholder="Student Name" />
+                <input type="number" id="amount" placeholder="Amount (₹)" />
+                <input type="date" id="dueDate" />
+                <button onclick="addFee()">+ Add Fee</button>
+            </div>
+            <p id="formMsg"></p>
+        </div>
+
+        <!-- Fee Table -->
+        <div class="table-box">
+            <h3>All Fee Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Due Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="feeBody">
+                    <tr><td colspan="6">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="js/fees.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Fee Management — BGSCET</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="login-container">
+    <div class="login-box">
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn"
+            title="Toggle Theme"
+            style="position:absolute;top:16px;right:16px;">🌙</button>
+
+        <div class="brand-icon">🎓</div>
+        <h2>Smart Fee Management</h2>
+        <p class="subtitle">BGSCET College Fee Portal</p>
+
+        <div class="tab-row">
+            <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+            <button class="tab-btn" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form">
+            <input type="text" id="username" placeholder="Username" />
+            <input type="password" id="password" placeholder="Password" />
+            <button class="main-btn" onclick="login()">Sign In</button>
+            <p id="login-msg" style="font-size:13px;margin-top:10px;min-height:18px;"></p>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" style="display:none;">
+            <input type="text" id="reg-usn" placeholder="USN (e.g. 1BG21CS001)"
+                oninput="validateUSN(this)" maxlength="15"/>
+            <span class="field-err" id="err-usn">USN must be letters and numbers only</span>
+
+            <input type="text" id="reg-name" placeholder="Full Name"
+                oninput="validateName(this)" maxlength="60"/>
+            <span class="field-err" id="err-name">Name must contain letters only</span>
+
+            <select id="reg-branch">
+                <option value="">Select Branch</option>
+                <option>Computer Science</option>
+                <option>Electronics</option>
+                <option>Mechanical</option>
+                <option>Civil</option>
+                <option>Electrical</option>
+            </select>
+
+            <select id="reg-sem">
+                <option value="">Select Semester</option>
+                <option value="1">1st Semester</option>
+                <option value="2">2nd Semester</option>
+                <option value="3">3rd Semester</option>
+                <option value="4">4th Semester</option>
+                <option value="5">5th Semester</option>
+                <option value="6">6th Semester</option>
+                <option value="7">7th Semester</option>
+                <option value="8">8th Semester</option>
+            </select>
+
+            <div class="divider">account details</div>
+
+            <input type="text" id="reg-username" placeholder="Choose Username"
+                oninput="validateUsername(this)" maxlength="30"/>
+            <span class="field-err" id="err-username">Letters, numbers, underscore only</span>
+
+            <input type="password" id="reg-password" placeholder="Choose Password (min 6 chars)"
+                oninput="validatePassword(this)" maxlength="30"/>
+            <span class="field-err" id="err-password">Password must be at least 6 characters</span>
+
+            <button class="main-btn" onclick="register()">Create Account</button>
+            <p id="register-msg" style="font-size:13px;margin-top:10px;min-height:18px;"></p>
+        </div>
+
+    </div>
+</div>
+<script src="js/theme.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

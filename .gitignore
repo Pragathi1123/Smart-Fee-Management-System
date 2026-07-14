@@ -1,0 +1,14 @@
+# Compiled Java class files
+backend/out/
+*.class
+
+# Editor settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

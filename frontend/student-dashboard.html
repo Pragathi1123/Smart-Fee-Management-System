@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard — Smart Fee Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>🎓 Smart Fee Management</h2>
+    <div class="nav-right">
+        <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" title="Toggle Theme">🌙</button>
+        <span id="student-name-display" style="color:var(--white);"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<!-- Reply Notification Modal -->
+<div id="reply-notif-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <h3>📬 Messages from Admin</h3>
+        <div id="reply-list"></div>
+        <button class="cancel-btn" style="margin-top:20px;" onclick="closeReplyNotif()">Close</button>
+    </div>
+</div>
+
+<!-- Send Request Modal -->
+<div id="request-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <h3>📤 Send Request to Admin</h3>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:16px;line-height:1.6;">
+            If you have paid your fees but the status hasn't been updated,
+            send a request to the admin with your payment details.
+        </p>
+        <textarea id="request-msg"
+            placeholder="Describe your request with payment details..." rows="5"></textarea>
+        <div style="display:flex;gap:10px;margin-top:16px;">
+            <button class="main-btn" onclick="sendRequest()">Send Request</button>
+            <button class="cancel-btn" onclick="closeRequestModal()">Cancel</button>
+        </div>
+        <p id="request-status-msg" style="font-size:13px;margin-top:10px;"></p>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="dashboard-container">
+    <div class="welcome-row">
+        <div>
+            <h3 id="welcome-msg">Welcome!</h3>
+            <p>Here are your fee details for this semester</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="notif-btn" id="msg-btn" onclick="checkReplies()">
+                📬 Messages
+                <span id="msg-badge" class="badge" style="display:none;">!</span>
+            </button>
+            <button class="add-btn" onclick="openRequestModal()">📤 Send Request</button>
+            <button class="main-btn" onclick="downloadMyReceipt()">⬇ Receipt</button>
+        </div>
+    </div>
+
+    <div class="fee-card" id="fee-card">
+        <div class="fee-card-loading">Loading your details...</div>
+    </div>
+
+    <div class="info-box">
+        <h4>ℹ️ How this works</h4>
+        <ul>
+            <li>If your fee status shows <strong>Pending</strong> but you have already paid,
+                click <strong>Send Request</strong> to notify the admin.</li>
+            <li>Admin will review and reply. Check <strong>Messages</strong> for updates.</li>
+            <li>Download your official fee receipt anytime using the <strong>Receipt</strong> button.</li>
+        </ul>
+    </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>
